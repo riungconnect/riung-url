@@ -20,6 +20,7 @@ Fork of [Sink](https://github.com/miantiao-me/Sink) that runs the Riung Connect 
 - `app/app.config.ts`: `riungSitePaths` lists the main site's top-level pages (`about`, `activities`, `cafe-partners`, `id`, ...). They're added to `reserveSlug`, so they can't be used as short links. **When riung-website adds a top-level page, add it here and redeploy.**
 - `server/middleware/0.riung-site-paths.ts`: forwards those paths to the same page on the home URL, e.g. `url.riungconnect.com/about` → `riungconnect.com/about`.
 - `tests/riung-site-paths.spec.ts`: tests for both.
+- `nuxt.config.ts`: `pnpm dev` uses `wrangler.dev.jsonc` when it exists (see Local development).
 
 This is AGPL-3.0 code, so keep this fork public and push every change that gets deployed.
 
@@ -60,7 +61,23 @@ pnpm db:migrate:local   # once, creates the local D1 database
 pnpm dev                # http://localhost:7465
 ```
 
-The local D1 database is separate from production. Analytics charts read the production dataset.
+By default `pnpm dev` takes its bindings from `wrangler.jsonc` and uses a local D1 database.
+
+To use other bindings in dev, create a gitignored `wrangler.dev.jsonc`; `pnpm dev` uses it instead when it exists. For example, to connect D1 and KV remotely through Wrangler remote bindings (Wrangler must be logged in to the account above):
+
+```jsonc
+{
+  "name": "sink",
+  "compatibility_date": "2025-05-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI", "remote": true },
+  "analytics_engine_datasets": [{ "binding": "ANALYTICS", "dataset": "sink" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "<DEPLOY_KV_NAMESPACE_ID>", "remote": true }],
+  "d1_databases": [{ "binding": "DB", "database_name": "sink", "database_id": "<DEPLOY_D1_DATABASE_ID>", "migrations_dir": "drizzle", "remote": true }]
+}
+```
+
+Remote bindings read and write the real links of `url.riungconnect.com`. Delete `wrangler.dev.jsonc` to go back to the local database.
 
 Tests read `.env`. With the real `.env`, `NUXT_NOT_FOUND_REDIRECT` breaks one upstream redirect test, so run the suite with a temporary `.env` that holds only `NUXT_SITE_TOKEN=<any 8+ chars>`, after `pnpm build`:
 
@@ -72,7 +89,7 @@ pnpm build && pnpm test --run
 
 ```sh
 git fetch upstream
-git merge upstream/master   # resolve conflicts, usually only in app/app.config.ts or this README
+git merge upstream/master   # resolve conflicts, usually only in app/app.config.ts, nuxt.config.ts or this README
 ```
 
 Then run the tests, deploy, and push.
