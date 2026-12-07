@@ -43,7 +43,18 @@ pnpm exec wrangler secret put NUXT_CF_API_TOKEN --name sink
 
 ### Deploy
 
-Deploys run from a local machine with Wrangler (logged in to the account above), not Workers Builds:
+Changes land on `master` through pull requests. GitHub Actions (`.github/workflows/deploy.yml`) runs lint, build and tests on every PR, and after each merge to `master` it runs them again and deploys to Cloudflare. A manual run is available from the Actions tab (**Check and deploy → Run workflow**).
+
+The deploy job reads these from the repo settings:
+
+| Name                     | Kind     | Value                                                                        |
+| ------------------------ | -------- | ---------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`   | Secret   | Cloudflare API token: **Edit Cloudflare Workers** template plus **D1: Edit** |
+| `CLOUDFLARE_ACCOUNT_ID`  | Variable | `eabfbe3ea856ee057c91acf740cc217b`                                           |
+| `DEPLOY_D1_DATABASE_ID`  | Variable | D1 `sink` ID                                                                 |
+| `DEPLOY_KV_NAMESPACE_ID` | Variable | KV `riung-url` ID                                                            |
+
+To deploy by hand from a machine logged in to Wrangler:
 
 ```sh
 pnpm install
