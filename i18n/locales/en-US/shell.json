@@ -8,7 +8,9 @@
         "twitter": "Twitter",
         "mastodon": "Mastodon",
         "github": "GitHub"
-      }
+      },
+      "powered_by": "Powered by",
+      "source": "Source code"
     },
     "header": {
       "select_language": "Select Language",
@@ -40,6 +42,7 @@
     "github": "GitHub",
     "releases": "Releases",
     "stars": "Stars",
-    "update": "New version {version} available (current: {current})"
+    "update": "New version {version} available (current: {current})",
+    "credit": "Powered by Sink (AGPL-3.0) · View source code"
   }
 }

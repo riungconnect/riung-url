@@ -8,7 +8,9 @@
         "twitter": "Twitter",
         "mastodon": "Mastodon",
         "github": "GitHub"
-      }
+      },
+      "powered_by": "Dibangun dengan",
+      "source": "Kode sumber"
     },
     "header": {
       "select_language": "Pilih Bahasa",
@@ -40,6 +42,7 @@
     "github": "GitHub",
     "releases": "Rilis",
     "stars": "Bintang",
-    "update": "Versi baru {version} tersedia (saat ini: {current})"
+    "update": "Versi baru {version} tersedia (saat ini: {current})",
+    "credit": "Dibangun dengan Sink (AGPL-3.0) · Lihat kode sumber"
   }
 }
