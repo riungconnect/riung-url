@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 import { currentLocales } from './i18n/i18n'
@@ -85,6 +86,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-07-13',
   nitro: {
     preset: import.meta.env.CF_PAGES !== '1' ? 'cloudflare-module' : undefined,
+    // Riung Connect: `pnpm dev` uses the gitignored wrangler.dev.jsonc when it exists, otherwise wrangler.jsonc.
+    cloudflare: existsSync('wrangler.dev.jsonc') ? { dev: { configPath: 'wrangler.dev.jsonc' } } : undefined,
     experimental: {
       openAPI: true,
     },
