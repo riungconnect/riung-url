@@ -1,3 +1,84 @@
+# Riung Connect short links (url.riungconnect.com)
+
+Fork of [Sink](https://github.com/miantiao-me/Sink) that runs the Riung Connect link shortener at **https://url.riungconnect.com**. The main website `riungconnect.com` lives in a separate repo, `riungconnect/riung-website`. Sink's original README follows below.
+
+## Setup
+
+| What | Value |
+|---|---|
+| Cloudflare account | riungconnect@gmail.com |
+| Worker | `sink`, custom domain `url.riungconnect.com` (name kept as upstream so fork syncs don't conflict) |
+| D1 database | `sink` (APAC), links |
+| KV namespace | `riung-url`, redirect cache |
+| Analytics Engine dataset | `sink`, click stats |
+| Dashboard | https://url.riungconnect.com/dashboard (log in with `NUXT_SITE_TOKEN`) |
+
+`/`, unknown slugs, and the main site's pages all redirect to `riungconnect.com`.
+
+## Changes from upstream
+
+- `app/app.config.ts`: `riungSitePaths` lists the main site's top-level pages (`about`, `activities`, `cafe-partners`, `id`, ...). They're added to `reserveSlug`, so they can't be used as short links. **When riung-website adds a top-level page, add it here and redeploy.**
+- `server/middleware/0.riung-site-paths.ts`: forwards those paths to the same page on the home URL, e.g. `url.riungconnect.com/about` → `riungconnect.com/about`.
+- `tests/riung-site-paths.spec.ts`: tests for both.
+
+This is AGPL-3.0 code, so keep this fork public and push every change that gets deployed.
+
+## Configuration
+
+Runtime settings are Worker secrets on `sink`; the same values are kept in a local, gitignored `.env`, so `pnpm dev` works too:
+
+| Variable | Purpose |
+|---|---|
+| `DEPLOY_D1_DATABASE_ID`, `DEPLOY_KV_NAMESPACE_ID` | Resource IDs, read at deploy time (`.env` only) |
+| `NUXT_SITE_TOKEN` | Dashboard and API login (secret) |
+| `NUXT_PUBLIC_HOME_URL`, `NUXT_NOT_FOUND_REDIRECT` | `https://riungconnect.com` |
+| `NUXT_CF_ACCOUNT_ID`, `NUXT_CF_API_TOKEN` | Analytics charts. The token only needs **Account Analytics: Read** (secret) |
+
+Change a secret from a real terminal or the Cloudflare dashboard, not with Claude Code's `!` prefix: `wrangler secret put` gets no input there and silently saves an empty value.
+
+```sh
+pnpm exec wrangler secret put NUXT_CF_API_TOKEN --name sink
+```
+
+## Deploy
+
+Deploys run from a local machine with Wrangler (logged in to the account above), not Workers Builds:
+
+```sh
+pnpm install
+pnpm build
+pnpm db:migrate:remote
+pnpm exec wrangler deploy .output/server/index.mjs --assets .output/public --config wrangler.deploy.jsonc --domain url.riungconnect.com
+```
+
+`pnpm db:migrate:remote` also writes the gitignored `wrangler.deploy.jsonc` from `.env`.
+
+## Local development and tests
+
+```sh
+pnpm db:migrate:local   # once, creates the local D1 database
+pnpm dev                # http://localhost:7465
+```
+
+The local D1 database is separate from production. Analytics charts read the production dataset.
+
+Tests read `.env`. With the real `.env`, `NUXT_NOT_FOUND_REDIRECT` breaks one upstream redirect test, so run the suite with a temporary `.env` that holds only `NUXT_SITE_TOKEN=<any 8+ chars>`, after `pnpm build`:
+
+```sh
+pnpm build && pnpm test --run
+```
+
+## Updating from upstream Sink
+
+```sh
+git fetch upstream
+git merge upstream/master   # resolve conflicts, usually only in app/app.config.ts or this README
+```
+
+Then run the tests, deploy, and push.
+
+---
+
 # ⚡ Sink
 
 **A Simple, Speedy, Secure, and Serverless Link Shortener with Analytics, Running Entirely on Cloudflare.**
