@@ -1,0 +1,13 @@
+Riung Connect Short Links (https://url.riungconnect.com)
+Source: https://github.com/riungconnect/riung-url
+
+This program is a modified version of Sink.
+  Sink: https://github.com/miantiao-me/Sink
+  Copyright (C) miantiao-me
+  Licensed under the GNU Affero General Public License v3.0 only (see LICENSE).
+
+Modifications Copyright (C) 2026 Riung Connect, licensed under the same terms.
+Modified starting 2026-12-07: Riung Connect branding and copy, English and
+Indonesian only, reserved main-site paths forwarded to riungconnect.com,
+optional wrangler.dev.jsonc for local development, and CI deployment.
+The full list of changes is in the git history of the source repository.
