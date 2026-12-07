@@ -479,7 +479,7 @@ describe('password protected redirect', { concurrent: false }, () => {
 
     const passwordPageResponse = await fetch(`/${payload.slug}`, { redirect: 'manual' })
     expect(passwordPageResponse.status).toBe(200)
-    expect(await passwordPageResponse.text()).toContain('Password Required')
+    expect(await passwordPageResponse.text()).toContain('This link is password-protected')
 
     const wrongPasswordResponse = await fetch(`/${payload.slug}`, {
       redirect: 'manual',
@@ -511,7 +511,7 @@ describe('password protected redirect', { concurrent: false }, () => {
 
     const passwordResponse = await fetch(`/${slug}`, { redirect: 'manual' })
     expect(passwordResponse.status).toBe(200)
-    expect(await passwordResponse.text()).toContain('Password Required')
+    expect(await passwordResponse.text()).toContain('This link is password-protected')
 
     const warningResponse = await fetch(`/${slug}`, {
       method: 'POST',
@@ -521,7 +521,7 @@ describe('password protected redirect', { concurrent: false }, () => {
     })
     const warningHtml = await warningResponse.text()
     expect(warningResponse.status).toBe(200)
-    expect(warningHtml).toContain('Potentially Unsafe Link')
+    expect(warningHtml).toContain('This link may be unsafe')
     expect(warningHtml).toContain(`<input type="hidden" name="password" value="${password}">`)
     expect(warningHtml).toContain('<input type="hidden" name="confirm" value="true">')
 
@@ -551,7 +551,7 @@ describe('proxied link gates', { concurrent: false }, () => {
 
     const passwordPage = await fetch(`/${slug}`, { redirect: 'manual' })
     expect(passwordPage.status).toBe(200)
-    expect(await passwordPage.text()).toContain('Password Required')
+    expect(await passwordPage.text()).toContain('This link is password-protected')
     expect(upstreamCalls('gated.test').length).toBe(0)
 
     const formResponse = await fetch(`/${slug}`, {
@@ -587,7 +587,7 @@ describe('proxied link gates', { concurrent: false }, () => {
 
     const warning = await fetch(`/${slug}`, { redirect: 'manual' })
     expect(warning.status).toBe(200)
-    expect(await warning.text()).toContain('Potentially Unsafe Link')
+    expect(await warning.text()).toContain('This link may be unsafe')
     expect(upstreamCalls('cached.test').length).toBe(0)
 
     const confirmed = await fetch(`/${slug}`, {
@@ -687,7 +687,7 @@ describe('proxied link gates', { concurrent: false }, () => {
       body: JSON.stringify({ unauthenticated: true }),
     })
     expect(response.status).toBe(200)
-    expect(await response.text()).toContain('Password Required')
+    expect(await response.text()).toContain('This link is password-protected')
     expect(upstreamCalls('denied.test').length).toBe(0)
   })
 })

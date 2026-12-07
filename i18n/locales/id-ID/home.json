@@ -8,7 +8,7 @@
       "subtitle": "Fungsi sederhana dan cukup",
       "url_shortening": {
         "title": "Pemendek URL",
-        "description": "Ringkas URL Anda menjadi lebih pendek"
+        "description": "Ringkas URL kamu menjadi lebih pendek"
       },
       "analytics": {
         "title": "Analitik",
@@ -56,9 +56,9 @@
       }
     },
     "cta": {
-      "title": "Deploy Sink",
-      "description": "Ikuti panduan memulai untuk mengonfigurasi dan men-deploy Sink di Cloudflare",
-      "button": "Baca Panduan Deploy"
+      "title": "Tautan Pendek Riung Connect",
+      "description": "Tautan pendek untuk komunitas Riung Connect, dibangun dengan Sink yang open source dan berjalan di Cloudflare",
+      "button": "Baca panduan"
     },
     "logos": {
       "title": "Dibangun dengan teknologi terbaik"
@@ -67,14 +67,14 @@
       "follow": "Ikuti di X (Twitter)"
     },
     "stats": {
-      "title": "Sink dalam Angka",
-      "subtitle": "Dipercaya oleh developer di seluruh dunia",
+      "title": "Proyek di balik tautan ini",
+      "subtitle": "Tautan pendek Riung Connect dibangun dengan Sink, dipercaya developer di seluruh dunia",
       "stars": "Bintang di GitHub",
       "forks": "Fork"
     },
     "testimonials": {
-      "title": "Disukai Pengguna",
-      "subtitle": "Lihat apa kata developer tentang Sink"
+      "title": "Disukai pengguna Sink",
+      "subtitle": "Kata developer tentang Sink, proyek open source di balik tautan pendek Riung Connect"
     }
   }
 }
