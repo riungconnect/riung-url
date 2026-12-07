@@ -21,8 +21,13 @@ Fork of [Sink](https://github.com/miantiao-me/Sink) that runs the Riung Connect 
 - `server/middleware/0.riung-site-paths.ts`: forwards those paths to the same page on the home URL, e.g. `url.riungconnect.com/about` → `riungconnect.com/about`.
 - `tests/riung-site-paths.spec.ts`: tests for both.
 - `nuxt.config.ts`: `pnpm dev` uses `wrangler.dev.jsonc` when it exists (see Local development).
+- **Riung Connect branding:** name, description, links and social image in `app/app.config.ts`; logo, favicon and preview images in `public/` (same file names as upstream); copy in `i18n/locales/` and `server/utils/redirect-i18n.ts`. Internal names (Worker, D1, dataset, package, `NUXT_*` variables, MCP server id) still say `sink`.
+- **Languages:** only English (`en-US`) and Indonesian (`id-ID`). Other locales are removed from `i18n/config.json`, `i18n/locales/` and `server/utils/redirect-i18n.ts`. Indonesian copy uses "kamu", like riungconnect.com.
+- **Credit:** the dashboard sidebar and the login footer link to Sink, the AGPL-3.0 license and this repo's source.
 
-This is AGPL-3.0 code, so keep this fork public and push every change that gets deployed.
+### License and credit
+
+This is a modified version of [Sink](https://github.com/miantiao-me/Sink) by miantiao-me, licensed under [AGPL-3.0-only](LICENSE). Modifications © Riung Connect, under the same license; see [NOTICE](NOTICE). Keep this fork public, keep the in-app credit, and push every change that gets deployed.
 
 ### Configuration
 
@@ -102,6 +107,10 @@ pnpm build && pnpm test --run
 git fetch upstream
 git merge upstream/master   # resolve conflicts, usually only in app/app.config.ts, nuxt.config.ts or this README
 ```
+
+- Upstream changes to a removed locale show up as modify/delete conflicts: keep them deleted (`git rm -r i18n/locales/<locale>`).
+- New upstream strings must be added to `en-US` and `id-ID` only; `pnpm locales:check` verifies both.
+- Upstream changes to `public/` icons or `server/utils/redirect-i18n.ts`: keep the Riung version.
 
 Then run the tests, deploy, and push.
 
