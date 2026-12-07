@@ -48,7 +48,7 @@ pnpm exec wrangler secret put NUXT_CF_API_TOKEN --name sink
 
 ## Deploy
 
-Changes land on `master` through pull requests. GitHub Actions (`.github/workflows/deploy.yml`) runs lint, build and tests on every PR, and after each merge to `master` it runs them again and deploys to Cloudflare. A manual run is available from the Actions tab (**Check and deploy → Run workflow**).
+Changes land on `master` only through pull requests. A repository ruleset (**Protect master**) blocks direct pushes, force pushes and deleting `master`, and a PR can be merged only after the `check` job passes; merged branches are deleted automatically. GitHub Actions (`.github/workflows/deploy.yml`) runs lint, build and tests on every PR, and after each merge to `master` it runs them again and deploys to Cloudflare. A manual run is available from the Actions tab (**Check and deploy → Run workflow**).
 
 The deploy job reads these from the repo settings:
 
@@ -103,9 +103,15 @@ pnpm build && pnpm test --run
 
 ## Updating from upstream Sink
 
+GitHub's **Sync fork** button pushes straight to `master`, so the ruleset blocks it. Merge upstream on a branch and open a PR instead:
+
 ```sh
+git switch master && git pull
+git switch -c chore/sync-upstream
 git fetch upstream
 git merge upstream/master   # resolve conflicts, usually only in app/app.config.ts, nuxt.config.ts or this README
+git push -u origin chore/sync-upstream
+gh pr create --repo riungconnect/riung-url --base master
 ```
 
 - Upstream changes to a removed locale show up as modify/delete conflicts: keep them deleted (`git rm -r i18n/locales/<locale>`).
@@ -113,4 +119,4 @@ git merge upstream/master   # resolve conflicts, usually only in app/app.config.
 - Upstream changes to `public/` icons or `server/utils/redirect-i18n.ts`: keep the Riung version.
 - This README only covers Riung Connect; Sink's own README content is removed. On conflicts here, keep the Riung version.
 
-Then run the tests, deploy, and push.
+Run the tests locally before pushing. Merging the PR deploys it.
