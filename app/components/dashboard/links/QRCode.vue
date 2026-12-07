@@ -19,7 +19,9 @@ const options = {
   imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 2 },
   dotsOptions: { type: 'dots' as const, color: '#000000' },
   backgroundOptions: { color: '#ffffff' },
-  image: props.image,
+  // Riung Connect: always center our own logo. The `image` prop is the target site's favicon from a third-party
+  // service without CORS headers; qr-code-styling fetches it via XHR, never handles the failure, and draws nothing.
+  image: '/icon.png',
   cornersSquareOptions: { type: 'extra-rounded' as const, color: '#000000' },
   cornersDotOptions: { type: 'dot' as const, color: '#000000' },
 }
