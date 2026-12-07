@@ -1,3 +1,17 @@
+// Riung Connect: top-level paths of the main site riungconnect.com (riung-website).
+// They can't be short-link slugs, and server/middleware/0.riung-site-paths.ts forwards them to the main site.
+const riungSitePaths = [
+  'about',
+  'activities',
+  'cafe-partners',
+  'id',
+  'tentang',
+  'aktivitas',
+  'kafe-partner',
+  'assets',
+  'fonts',
+]
+
 export default defineAppConfig({
   title: 'Sink',
   documentation: 'https://docs.sink.cool',
@@ -11,5 +25,7 @@ export default defineAppConfig({
   slugRegex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/i,
   reserveSlug: [
     'dashboard',
+    ...riungSitePaths,
   ],
+  riungSitePaths,
 })
