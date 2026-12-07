@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ArrowUpCircle, Languages, Laptop, Moon, Sun } from '@lucide/vue'
+import { ArrowUpCircle, Code, Languages, Laptop, Moon, Sun } from '@lucide/vue'
 import { useSidebar } from '@/components/ui/sidebar'
 
+const { github } = useAppConfig()
 const colorMode = useColorMode()
 const { t, setLocale, locales } = useI18n()
 const { isMobile, state } = useSidebar()
@@ -20,6 +21,24 @@ const releaseLabel = computed(() => t('sidebar.update', {
   <SidebarGroup>
     <SidebarGroupContent>
       <SidebarMenu :class="secondaryMenuClass">
+        <!-- AGPL-3.0 credit and source link: this app is a modified version of Sink. -->
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            as-child
+            :tooltip="$t('sidebar.credit')"
+            class="w-9 justify-center px-0"
+          >
+            <a
+              :href="github"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="$t('sidebar.credit')"
+            >
+              <Code aria-hidden="true" />
+            </a>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+
         <SidebarMenuItem v-if="hasUpdate">
           <SidebarMenuButton
             as-child

@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/sheet'
 
 const mobileMenuOpen = shallowRef(false)
-const { title, documentation, telegram, twitter, github } = useAppConfig()
+const { title, documentation, telegram, twitter, github, upstream, license } = useAppConfig()
 const { rawStats } = useGithubStats()
 
 function closeMobileMenu() {
@@ -329,6 +329,31 @@ function closeMobileMenu() {
             </Button>
           </nav>
         </div>
+
+        <!-- AGPL-3.0 credit and source link: this app is a modified version of Sink. -->
+        <p class="mt-6 text-center text-xs text-muted-foreground">
+          {{ $t('layouts.footer.powered_by') }}
+          <a
+            :href="upstream" target="_blank" rel="noopener noreferrer" class="
+              underline underline-offset-2
+              hover:text-foreground
+            "
+          >Sink</a>
+          ·
+          <a
+            :href="license" target="_blank" rel="noopener noreferrer" class="
+              underline underline-offset-2
+              hover:text-foreground
+            "
+          >AGPL-3.0</a>
+          ·
+          <a
+            :href="github" target="_blank" rel="noopener noreferrer" class="
+              underline underline-offset-2
+              hover:text-foreground
+            "
+          >{{ $t('layouts.footer.source') }}</a>
+        </p>
       </div>
     </footer>
   </div>
