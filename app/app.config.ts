@@ -13,14 +13,18 @@ const riungSitePaths = [
 ]
 
 export default defineAppConfig({
-  title: 'Sink',
-  documentation: 'https://docs.sink.cool',
-  github: 'https://github.com/miantiao-me/sink',
-  coffee: 'https://sink.cool/coffee',
-  twitter: 'https://sink.cool/x',
-  telegram: 'https://sink.cool/telegram',
-  description: 'A Simple / Speedy / Secure Link Shortener with Analytics, 100% run on Cloudflare.',
-  image: 'https://sink.cool/banner.png',
+  title: 'Riung Connect',
+  siteURL: 'https://url.riungconnect.com',
+  homepage: 'https://riungconnect.com',
+  documentation: 'https://github.com/riungconnect/riung-url#readme',
+  github: 'https://github.com/riungconnect/riung-url',
+  // AGPL-3.0 credit: this app is a modified version of Sink.
+  upstream: 'https://github.com/miantiao-me/Sink',
+  license: 'https://github.com/riungconnect/riung-url/blob/master/LICENSE',
+  twitter: '',
+  telegram: '',
+  description: 'Short links for the Riung Connect community in Bandung: share events, partners and resources with one clean link.',
+  image: 'https://url.riungconnect.com/banner.png',
   previewTTL: 300, // 5 minutes
   slugRegex: /^[a-z0-9]+(?:-[a-z0-9]+)*$/i,
   reserveSlug: [

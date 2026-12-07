@@ -34,10 +34,11 @@ export default eventHandler((event) => {
   }
 
   const { cfAccessTeamDomain, cfAccessAud, disableOg, redirectWithQuery } = useRuntimeConfig(event)
+  const { title, siteURL } = useAppConfig(event)
 
   return {
-    name: 'Sink',
-    url: 'https://sink.cool',
+    name: title,
+    url: siteURL,
     authMethod,
     userID,
     userEmail,

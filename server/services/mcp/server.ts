@@ -5,10 +5,10 @@ import { getHeader, getRequestHost, toWebRequest } from 'h3'
 import { version } from '../../../package.json'
 import { registerMcpTools } from './tools'
 
-const SERVER_INFO = { name: 'sink', title: 'Sink', version }
+const SERVER_INFO = { name: 'sink', title: 'Riung Connect Short Links', version }
 
 const INSTRUCTIONS = [
-  'Sink is a link shortener with built-in analytics.',
+  'Riung Connect Short Links (url.riungconnect.com, built on Sink) is a link shortener with built-in analytics.',
   'Links are addressed by their slug; create_link generates one when it is omitted.',
   'update_link replaces every writable field, so read the link with get_link first and send it back complete.',
   'The analytics tools read a sampled access log, so counts are estimates rather than exact totals.',

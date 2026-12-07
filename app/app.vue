@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import 'vue-sonner/style.css'
 
-const { title, description, image } = useAppConfig()
+const { title, description, image, siteURL } = useAppConfig()
 const route = useRoute()
 const localeHead = useLocaleHead()
 const colorMode = useColorMode()
 
 useSeoMeta({
-  title: `${title} - Link Shortener with Analytics`,
+  title: `${title} Short Links`,
   description,
   ogType: 'website',
   ogTitle: title,
@@ -35,7 +35,7 @@ useHead(() => ({
   link: [
     {
       rel: 'canonical',
-      href: computed(() => `https://sink.cool${route.path}`),
+      href: computed(() => `${siteURL}${route.path}`),
     },
     {
       rel: 'icon',
