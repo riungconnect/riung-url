@@ -1,7 +1,7 @@
 {
   "links": {
     "migration_gate": {
-      "loading": "Menyiapkan tautan Anda",
+      "loading": "Menyiapkan tautan kamu",
       "scanned": "{count} tautan dipindai",
       "failed_title": "Migrasi tautan gagal",
       "failed_description": "Tautan tidak tersedia hingga migrasi KV ke D1 selesai.",
@@ -125,7 +125,7 @@
       "select_country": "Pilih negara",
       "search_country": "Cari negara...",
       "no_country_found": "Negara tidak ditemukan.",
-      "find_country_code": "Cari kode negara Anda",
+      "find_country_code": "Cari kode negara",
       "advanced": "Lanjutan",
       "more_options": "Opsi Tambahan",
       "image_invalid_type": "Harap unggah file gambar",
@@ -162,7 +162,7 @@
     "dialogs": {
       "discard": {
         "title": "Buang perubahan yang belum disimpan?",
-        "description": "Perubahan Anda akan hilang.",
+        "description": "Perubahan yang belum disimpan akan hilang.",
         "action": "Buang perubahan"
       },
       "delete": {

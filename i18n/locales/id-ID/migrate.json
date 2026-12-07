@@ -39,7 +39,7 @@
     },
     "export": {
       "title": "Ekspor Tautan",
-      "description": "Unduh semua tautan Anda sebagai file JSON",
+      "description": "Unduh semua tautan kamu sebagai file JSON",
       "button": "Ekspor Semua",
       "button_active": "Ekspor Aktif",
       "button_expired": "Ekspor Kedaluwarsa",
@@ -68,7 +68,7 @@
       },
       "errors": {
         "invalid_json": "File JSON tidak valid",
-        "invalid_format": "Format file tidak valid. Gunakan file yang diekspor dari Sink.",
+        "invalid_format": "Format file tidak valid. Gunakan file hasil ekspor dari dashboard ini (Riung Connect atau Sink).",
         "parse_error": "Gagal mengurai file",
         "batch_failed": "Batch impor ini gagal."
       }

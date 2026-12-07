@@ -56,9 +56,9 @@
       }
     },
     "cta": {
-      "title": "Deploy Sink",
-      "description": "Follow the getting started guide to configure and deploy Sink on Cloudflare",
-      "button": "Read Deployment Guide"
+      "title": "Riung Connect Short Links",
+      "description": "Short links for the Riung Connect community, built on the open-source Sink and running on Cloudflare",
+      "button": "Read the guide"
     },
     "logos": {
       "title": "Built with awesome technologies"
@@ -67,14 +67,14 @@
       "follow": "Follow on X(Twitter)"
     },
     "stats": {
-      "title": "Sink in Numbers",
-      "subtitle": "Trusted by developers around the world",
+      "title": "The project behind these links",
+      "subtitle": "Riung Connect short links are built on Sink, trusted by developers worldwide",
       "stars": "Stars on GitHub",
       "forks": "Forks"
     },
     "testimonials": {
-      "title": "Loved by Users",
-      "subtitle": "See what developers are saying about Sink"
+      "title": "Loved by Sink users",
+      "subtitle": "What developers say about Sink, the open-source project behind Riung Connect short links"
     }
   }
 }

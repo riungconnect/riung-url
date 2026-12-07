@@ -24,23 +24,23 @@ const REDIRECT_LOCALE_COOKIE = 'sink_i18n_redirected'
 
 export const REDIRECT_TRANSLATIONS = {
   'en-US': {
-    passwordTitle: 'Password Required',
+    passwordTitle: 'This link is password-protected',
     passwordLabel: 'Password',
-    passwordPlaceholder: 'Enter password',
-    passwordError: 'Incorrect password',
+    passwordPlaceholder: 'Enter the password',
+    passwordError: 'That password is incorrect. Try again.',
     continue: 'Continue',
-    unsafeTitle: 'Potentially Unsafe Link',
-    unsafeDesc: 'This link has been flagged as potentially unsafe. Proceed with caution.',
-    goBack: 'Go Back',
+    unsafeTitle: 'This link may be unsafe',
+    unsafeDesc: 'Riung Connect flagged this link as potentially unsafe. Continue only if you trust where it leads.',
+    goBack: 'Go back',
   },
   'id-ID': {
-    passwordTitle: 'Diperlukan Kata Sandi',
+    passwordTitle: 'Tautan ini dilindungi kata sandi',
     passwordLabel: 'Kata Sandi',
     passwordPlaceholder: 'Masukkan kata sandi',
-    passwordError: 'Kata sandi salah',
+    passwordError: 'Kata sandinya salah. Coba lagi, ya.',
     continue: 'Lanjutkan',
-    unsafeTitle: 'Tautan Berpotensi Tidak Aman',
-    unsafeDesc: 'Tautan ini telah ditandai berpotensi tidak aman. Lanjutkan dengan hati-hati.',
+    unsafeTitle: 'Tautan ini mungkin tidak aman',
+    unsafeDesc: 'Riung Connect menandai tautan ini berpotensi tidak aman. Lanjutkan hanya kalau kamu yakin dengan tujuannya.',
     goBack: 'Kembali',
   },
 } as const satisfies Record<RedirectLocale, RedirectTranslation>
