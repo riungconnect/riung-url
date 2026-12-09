@@ -29,6 +29,14 @@ describe('riung main-site paths', () => {
     expect(nested.headers.get('location')).toBe('https://home.example.com/id/tentang?x=1')
   })
 
+  it('sends / to the dashboard login, even with a home URL', async () => {
+    env.NUXT_PUBLIC_HOME_URL = 'https://home.example.com'
+
+    const root = await fetch('/', { redirect: 'manual' })
+    expect(root.status).toBe(302)
+    expect(root.headers.get('location')).toBe('/dashboard/login')
+  })
+
   it('leaves other paths alone', async () => {
     env.NUXT_PUBLIC_HOME_URL = 'https://home.example.com'
 

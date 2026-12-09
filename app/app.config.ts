@@ -15,6 +15,8 @@ const riungSitePaths = [
 export default defineAppConfig({
   title: 'Riung Connect',
   siteURL: 'https://url.riungconnect.com',
+  // Public host shown and copied for short links; riung-website forwards unknown paths on it to this Worker.
+  shortLinkHost: 'riungconnect.com',
   homepage: 'https://riungconnect.com',
   documentation: 'https://github.com/riungconnect/riung-url#readme',
   github: 'https://github.com/riungconnect/riung-url',

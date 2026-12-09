@@ -13,13 +13,14 @@ Fork of [Sink](https://github.com/miantiao-me/Sink) that runs the Riung Connect 
 | Analytics Engine dataset | `sink`, click stats                                                                               |
 | Dashboard                | https://url.riungconnect.com/dashboard (log in with `NUXT_SITE_TOKEN`)                            |
 
-`/`, unknown slugs, and the main site's pages all redirect to `riungconnect.com`.
+`url.riungconnect.com/` opens the dashboard login. Short links are shared as `riungconnect.com/<slug>`: the riung-website Worker serves its own pages first and hands any other single-segment path to `sink` through a service binding. Unknown slugs and the main site's pages redirect to `riungconnect.com`.
 
 ## Changes from upstream
 
 - `app/app.config.ts`: `riungSitePaths` lists the main site's top-level pages (`about`, `activities`, `cafe-partners`, `id`, ...). They're added to `reserveSlug`, so they can't be used as short links. **When riung-website adds a top-level page, add it here and redeploy.**
-- `server/middleware/0.riung-site-paths.ts`: forwards those paths to the same page on the home URL, e.g. `url.riungconnect.com/about` → `riungconnect.com/about`.
-- `tests/riung-site-paths.spec.ts`: tests for both.
+- `server/middleware/0.riung-site-paths.ts`: sends `/` to `/dashboard/login` (two upstream `/` home-URL tests in `tests/config.spec.ts` are skipped for this) and forwards those paths to the same page on the home URL, e.g. `url.riungconnect.com/about` → `riungconnect.com/about`.
+- `app/app.config.ts` `shortLinkHost`: the dashboard shows and copies short links as `riungconnect.com/<slug>`.
+- `tests/riung-site-paths.spec.ts`: tests for these.
 - `nuxt.config.ts`: `pnpm dev` uses `wrangler.dev.jsonc` when it exists (see Local development).
 - **Riung Connect branding:** name, description, links and social image in `app/app.config.ts`; logo, favicon and preview images in `public/` (same file names as upstream); copy in `i18n/locales/` and `server/utils/redirect-i18n.ts`. Internal names (Worker, D1, dataset, package, `NUXT_*` variables, MCP server id) still say `sink`.
 - **Languages:** only English (`en-US`) and Indonesian (`id-ID`). Other locales are removed from `i18n/config.json`, `i18n/locales/` and `server/utils/redirect-i18n.ts`. Indonesian copy uses "kamu", like riungconnect.com.

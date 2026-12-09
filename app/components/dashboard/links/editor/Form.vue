@@ -171,7 +171,7 @@ watch(currentUrl, (url) => {
 const shortDuplicateLink = computed(() => {
   if (!duplicateLink.value)
     return ''
-  const targetHost = duplicateLink.value.domain || requestUrl.host
+  const targetHost = duplicateLink.value.domain || useAppConfig().shortLinkHost || requestUrl.host
   return `${requestUrl.protocol}//${targetHost}/${duplicateLink.value.slug}`
 })
 
