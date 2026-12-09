@@ -33,7 +33,7 @@ const statItems = computed(() => {
 })
 
 const requestUrl = useRequestURL()
-const host = requestUrl.host
+const host = useAppConfig().shortLinkHost || requestUrl.host
 const displayHost = computed(() => props.link.domain || host)
 
 function getLinkHost(url: string): string | undefined {

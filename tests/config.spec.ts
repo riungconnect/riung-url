@@ -35,7 +35,8 @@ describe('public runtime config overrides', () => {
     expect(data.link.proxy).toBe(true)
   })
 
-  it('redirects / when NUXT_PUBLIC_HOME_URL is set', async () => {
+  // Riung Connect: / always opens the dashboard login (server/middleware/0.riung-site-paths.ts).
+  it.skip('redirects / when NUXT_PUBLIC_HOME_URL is set', async () => {
     env.NUXT_PUBLIC_HOME_URL = 'https://home.example.com'
 
     const response = await fetch('/', { redirect: 'manual' })
@@ -43,7 +44,8 @@ describe('public runtime config overrides', () => {
     expect(response.headers.get('location')).toBe('https://home.example.com')
   })
 
-  it('still honors the deprecated NUXT_HOME_URL', async () => {
+  // Riung Connect: / always opens the dashboard login (server/middleware/0.riung-site-paths.ts).
+  it.skip('still honors the deprecated NUXT_HOME_URL', async () => {
     const legacyEnv = env as unknown as Record<string, string>
     legacyEnv.NUXT_HOME_URL = 'https://legacy-home.example.com'
     try {
