@@ -24,6 +24,7 @@ Fork of [Sink](https://github.com/miantiao-me/Sink) that runs the Riung Connect 
 - `nuxt.config.ts`: `pnpm dev` uses `wrangler.dev.jsonc` when it exists (see Local development).
 - **Riung Connect branding:** name, description, links and social image in `app/app.config.ts`; logo, favicon and preview images in `public/` (same file names as upstream); copy in `i18n/locales/` and `server/utils/redirect-i18n.ts`. Internal names (Worker, D1, dataset, package, `NUXT_*` variables, MCP server id) still say `sink`.
 - **Languages:** only English (`en-US`) and Indonesian (`id-ID`). Other locales are removed from `i18n/config.json`, `i18n/locales/` and `server/utils/redirect-i18n.ts`. Indonesian copy uses "kamu", like riungconnect.com.
+- **Login page:** `app/layouts/login.vue` is a minimal shell (logo linking to riungconnect.com, language and theme switches, credit line) instead of Sink's default layout with its docs, API and GitHub links.
 - **Credit:** the dashboard sidebar and the login footer link to Sink, the AGPL-3.0 license and this repo's source.
 
 ## License and credit
